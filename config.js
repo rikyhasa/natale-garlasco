@@ -54,7 +54,8 @@ window.CONFIG = {
     { n: "Bubi", rally: true },
     { n: "Marione", rally: true },
     /* babbo:false = fuori dal Babbo Natale segreto (ha una pagina sua al posto della ruota); etichetta = come compare nella lista dei nomi */
-    { n: "Mati", rally: true, babbo: false, etichetta: "Mati la migliore del mondo, scusa se non ti ho aggiunto" }
+    { n: "Mati", rally: true, babbo: false, etichetta: "Mati la migliore del mondo, scusa se non ti ho aggiunto" },
+    { n: "Dio", rally: true, babbo: false, etichetta: "Dio (Reby)" }
   ],
 
   /* Coppie che NON devono pescarsi (usato solo quando si rifà il sorteggio) */
