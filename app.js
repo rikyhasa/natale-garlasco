@@ -354,8 +354,14 @@
   /* ---------- 5 · babbo natale segreto (la ruota) ---------- */
   function norm(s) { return Codec.norm(s); }
   function esiste(n) { return C.GUESTS.filter(function (g) { return norm(g.n) === norm(n); })[0]; }
+  function inCoppia(n) { return (C.COPPIA_BABBO || []).map(norm).indexOf(norm(n || "")) >= 0; }
+  function partnerCoppia() { // nome da mostrare del compagno di mini-sorteggio, se sono in coppia
+    var altri = (C.COPPIA_BABBO || []).filter(function (n) { return norm(n) !== norm(S.nome); }); if (!altri.length) return null;
+    var g = esiste(altri[0]); return g ? (g.nomeBabbo || g.n) : null;
+  }
   function mioBersaglio() {
     var Sx = window.SORTEGGIO; if (!Sx || !S.nome) return null;
+    if (inCoppia(S.nome)) return partnerCoppia();
     var rit = (C.RITIRATI || []).map(norm), da = S.nome, t = null, giri = 0;
     do {
       t = Codec.decifra(Sx.s, da, Sx.m[Codec.chiave(Sx.s, da)] || "");
@@ -367,7 +373,8 @@
   var ruota = $("#ruota"), ptr = $("#ptr"), gradi = 0, giraInCorso = false, voci = [];
   function costruisciRuota() {
     var rit = (C.RITIRATI || []).map(norm);
-    voci = C.GUESTS.filter(function (g) { return g.babbo !== false && g.n !== S.nome && rit.indexOf(norm(g.n)) < 0; }).map(function (g) { return g.n; });
+    voci = C.GUESTS.filter(function (g) { return !inCoppia(g.n) && g.babbo !== false && g.n !== S.nome && rit.indexOf(norm(g.n)) < 0; }).map(function (g) { return g.n; });
+    if (inCoppia(S.nome)) { var pc = partnerCoppia(); if (pc) voci.push(pc); }
     var n = voci.length, seg = 360 / n, cxy = 160, r = 152, pal = [["#A22B3C", "#fff"], ["#1E5A43", "#fff"], ["#E2A93B", "#1D2A23"], ["#F6ECD8", "#1D2A23"]];
     function pt(a, rr) { var t = a * Math.PI / 180; return [(cxy + rr * Math.sin(t)).toFixed(2), (cxy - rr * Math.cos(t)).toFixed(2)]; }
     var h = '<g id="rg">';
