@@ -70,7 +70,7 @@ window.CONFIG = {
 
   /* Se qualcuno rinuncia al Babbo Natale segreto, scrivi qui il suo nome:
      chi doveva fare il regalo a lui lo farà a chi lui avrebbe dovuto fare il regalo. */
-  RITIRATI: [],
+  RITIRATI: ["Allegra", "Bubi", "Marione"],
 
   /* ---------- COMPORTAMENTO ---------- */
   FUGHE_MAX: 2,                      /* quante volte il "Sì" scappa prima di farsi prendere */

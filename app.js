@@ -93,7 +93,7 @@
 
   /* ---------- 1 · tu chi sei ---------- */
   var nomiBox = $("#nomi");
-  C.GUESTS.slice().sort(function (a, b) { return a.n.localeCompare(b.n, "it"); }).forEach(function (g) {
+  C.GUESTS.slice().filter(function (g) { return (C.RITIRATI || []).map(norm).indexOf(norm(g.n)) < 0; }).sort(function (a, b) { return a.n.localeCompare(b.n, "it"); }).forEach(function (g) {
     var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = g.etichetta || g.n;
     b.addEventListener("click", function () {
       $("#ritorno").hidden = true;
