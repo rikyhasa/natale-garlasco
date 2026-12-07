@@ -54,18 +54,21 @@ window.CONFIG = {
     { n: "Bubi", rally: true },
     { n: "Marione", rally: true },
     /* soloRally = viene solo al rally, non alla cena: fuori dal Babbo Natale segreto e niente quota. babbo:false = fuori dal Babbo Natale segreto (ha una pagina sua al posto della ruota); etichetta = come compare nella lista dei nomi */
-    { n: "Mati", rally: true, etichetta: "Mati la migliore del mondo, scusa se non ti ho aggiunto" },
-    { n: "Dio", rally: true, etichetta: "Dio (Reby)", nomeBabbo: "Dio (Reby)" }
+    { n: "Mati", rally: true },
+    { n: "Reby", rally: true },
+    { n: "Ginny", rally: true },
+    { n: "Lavi", rally: true }
   ],
 
   /* Mini-sorteggio a parte: queste due persone si fanno il regalo l'una all'altra (non sono nel giro degli altri e gli altri non le vedono sulla ruota) */
-  COPPIA_BABBO: ["Mati", "Dio"],
+  COPPIA_BABBO: ["Mati", "Reby"],
 
   /* Coppie che NON devono pescarsi (usato solo quando si rifà il sorteggio) */
   COPPIE_VIETATE: [
     ["Riccardo", "Laura"],
     ["Guglie", "Tamara"],
-    ["Franco", "Benni"]
+    ["Franco", "Benni"],
+    ["Ginny", "Lavi"]
   ],
 
   /* Se qualcuno rinuncia al Babbo Natale segreto, scrivi qui il suo nome:
