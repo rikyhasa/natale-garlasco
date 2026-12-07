@@ -38,7 +38,7 @@ window.CONFIG = {
     { n: "Riccardo", rally: true },
     { n: "Ludo", rally: true },
     { n: "Tony", rally: true },
-    { n: "Nic", rally: true },
+    { n: "Nic", rally: true, babbo: false, soloRally: true },
     { n: "Franco", rally: true },
     { n: "Laura", rally: true },
     { n: "Benni", rally: true },
@@ -46,14 +46,14 @@ window.CONFIG = {
     { n: "Tamara", rally: true },
     { n: "Defe", rally: true },
     { n: "Lello", rally: true },
-    { n: "Gialle", rally: true },
+    { n: "Gialle", rally: true, babbo: false, soloRally: true },
     { n: "Andre", rally: true },
-    { n: "Tommy", rally: true },
+    { n: "Tommy", rally: true, babbo: false, soloRally: true },
     { n: "Bruno", rally: true },
     { n: "Allegra", rally: true },
     { n: "Bubi", rally: true },
     { n: "Marione", rally: true },
-    /* babbo:false = fuori dal Babbo Natale segreto (ha una pagina sua al posto della ruota); etichetta = come compare nella lista dei nomi */
+    /* soloRally = viene solo al rally, non alla cena: fuori dal Babbo Natale segreto e niente quota. babbo:false = fuori dal Babbo Natale segreto (ha una pagina sua al posto della ruota); etichetta = come compare nella lista dei nomi */
     { n: "Mati", rally: true, etichetta: "Mati la migliore del mondo, scusa se non ti ho aggiunto" },
     { n: "Dio", rally: true, etichetta: "Dio (Reby)", nomeBabbo: "Dio (Reby)" }
   ],
@@ -213,7 +213,9 @@ window.CONFIG = {
       chiusura: "E mi raccomando: se non porti il regalo, paghi da bere a tutti. Ti conviene organizzarti prima.",
       avanti: "Ultima cosa",
       soloTit: "Ci basta la tua presenza.",
-      soloAvanti: "Ultima cosa"
+      soloAvanti: "Ultima cosa",
+      soloRallyTit: "Il Babbo Natale segreto è roba da cena, e tu a cena non ci sei. Per te niente regalo da fare e niente da ricevere.",
+      soloRallyAvanti: "Torna all'invito"
     },
     quota: {
       titolo: "Senti, tutto molto bello, ma…",

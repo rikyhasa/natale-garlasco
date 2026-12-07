@@ -359,10 +359,13 @@
     var altri = (C.COPPIA_BABBO || []).filter(function (n) { return norm(n) !== norm(S.nome); }); if (!altri.length) return null;
     var g = esiste(altri[0]); return g ? (g.nomeBabbo || g.n) : null;
   }
+  function fuoriNomi() { // ritirati + chi è fuori dal Babbo Natale segreto (es. solo rally): il giro li salta
+    return (C.RITIRATI || []).concat(C.GUESTS.filter(function (g) { return g.babbo === false; }).map(function (g) { return g.n; })).map(norm);
+  }
   function mioBersaglio() {
     var Sx = window.SORTEGGIO; if (!Sx || !S.nome) return null;
     if (inCoppia(S.nome)) return partnerCoppia();
-    var rit = (C.RITIRATI || []).map(norm), da = S.nome, t = null, giri = 0;
+    var rit = fuoriNomi(), da = S.nome, t = null, giri = 0;
     do {
       t = Codec.decifra(Sx.s, da, Sx.m[Codec.chiave(Sx.s, da)] || "");
       if (!t || !esiste(t)) return null;
@@ -433,6 +436,8 @@
     testi();
     if (fuoriBabbo()) { // pagina tutta sua, al posto del Babbo Natale segreto
       $("#introBabbo").hidden = true; $("#babboCorpo").hidden = true; $("#babboSolo").hidden = false; scorrimento("#babboSolo");
+      var sr = !!(ospite() && ospite().soloRally);
+      $("#bSoloT").textContent = fmt(sr ? TX.babbo.soloRallyTit : TX.babbo.soloTit); $("#vaiQuota2").textContent = fmt(sr ? TX.babbo.soloRallyAvanti : TX.babbo.soloAvanti);
       S.visto = true; salva(); return;
     }
     $("#babboSolo").hidden = true;
@@ -454,7 +459,7 @@
     };
   }
   $("#vaiQuota").addEventListener("click", function () { vai("quota"); });
-  $("#vaiQuota2").addEventListener("click", function () { vai("quota"); });
+  $("#vaiQuota2").addEventListener("click", function () { var g = ospite(); vai(g && g.soloRally ? "invito" : "quota"); });
 
   /* ---------- 6 · la quota ---------- */
   function preparaQuota() {
