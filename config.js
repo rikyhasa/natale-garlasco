@@ -61,7 +61,7 @@ window.CONFIG = {
   ],
 
   /* Mini-sorteggio a parte: queste due persone si fanno il regalo l'una all'altra (non sono nel giro degli altri e gli altri non le vedono sulla ruota) */
-  COPPIA_BABBO: ["Mati", "Reby"],
+  COPPIA_BABBO: [],
 
   /* Coppie che NON devono pescarsi (usato solo quando si rifà il sorteggio) */
   COPPIE_VIETATE: [
